@@ -99,6 +99,63 @@ test('serve: pages, the kit vendor fallback, 404 and no way out of the folder', 
   } finally { s.close(); }
 });
 
+test('serve: hidden files (.env, .git) and a sibling folder stay private on the Wi-Fi', async () => {
+  const d = tmp('hidden');
+  const app = path.join(d, 'my-app');
+  fs.mkdirSync(path.join(app, '.git'), {recursive: true});
+  fs.mkdirSync(path.join(d, 'my-app-private'));
+  fs.writeFileSync(path.join(app, 'index.html'), 'home');
+  fs.writeFileSync(path.join(app, '.env'), 'secret');
+  fs.writeFileSync(path.join(app, '.git', 'config'), 'secret');
+  fs.writeFileSync(path.join(d, 'my-app-private', 'notes.txt'), 'secret');
+  const s = await serve.start(app, {port: 9630, https: false, host: '127.0.0.1'});
+  try {
+    assert.equal((await get(s.local)).body, 'home');
+    for (const u of ['.env', '.git/config', '%2Eenv', '..%2Fmy-app-private%2Fnotes.txt', '..%5Cmy-app-private%5Cnotes.txt', 'vendor/..%2F.env']) {
+      const r = await get(s.local + u);
+      assert.ok(r.status >= 400 && r.body !== 'secret', `${u} -> ${r.status}`);
+    }
+  } finally { s.close(); }
+});
+
+test('serve: a folder with a Korean name opens, and the server stays up', async () => {
+  const app = path.join(tmp('ko'), 'app');
+  fs.mkdirSync(path.join(app, '전시장'), {recursive: true});
+  fs.writeFileSync(path.join(app, 'index.html'), 'home');
+  fs.writeFileSync(path.join(app, '전시장', 'index.html'), 'hall');
+  const code = `const s = await (await import(${JSON.stringify(new URL('../lib/serve.mjs', import.meta.url).href)})).start(${JSON.stringify(app)}, {port: 9650, https: false, host: '127.0.0.1'}); const r = await fetch(s.local + encodeURI('전시장')); console.log(r.status, await r.text()); process.exit(0);`;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], {encoding: 'utf8', timeout: 15000});
+  assert.match(r.stdout, /200 hall/, r.stderr.slice(0, 300));
+});
+
+test('check: a browser that cannot start is said out loud, not a silent success', {skip: process.platform === 'win32' && 'needs a shell script'}, () => {
+  const d = tmp('dead');
+  const dead = path.join(d, 'chrome');
+  fs.writeFileSync(dead, '#!/bin/sh\necho "Running as root without --no-sandbox is not supported" >&2\nexit 1\n', {mode: 0o755});
+  const r = newProject('orrery', path.join(d, 'app'));
+  const c = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'check', r.dir], {encoding: 'utf8', timeout: 30000, env: {...process.env, NO_COLOR: '1', CHROME_PATH: dead}});
+  assert.equal(c.status, 1, c.stdout + c.stderr);
+  assert.match(c.stderr, /no-sandbox is not supported/);
+});
+
+test('every npx command we print names the GitHub repository, not a free npm name', () => {
+  const said = [cli('help').stdout, cli('new').stdout, cli('new', 'orrery', path.join(tmp('say'), 'a')).stdout, cli('doctor').stdout].join('\n');
+  assert.deepEqual([...said.matchAll(/npx (?!--allow-git=root github:wonseokjung\/connect-ai-xr\b)\S+/g)].map((m) => m[0]), []);
+  assert.match(said, /npx --allow-git=root github:wonseokjung\/connect-ai-xr serve/);
+});
+
+test('every GitHub command we show opens on npm 12 too (--allow-git=root)', () => {
+  const bare = [];
+  const look = (d) => { for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+    const f = path.join(d, e.name);
+    if (/^(\.|node_modules$|tests$|CHANGELOG)/.test(e.name)) continue;
+    if (e.isDirectory()) look(f);
+    else if (/\.(md|mjs|js|json|html)$/.test(e.name) && /npx(<\/i>|\.cmd)?( -y| --yes)? github:/.test(fs.readFileSync(f, 'utf8'))) bare.push(path.relative(KIT, f));
+  } };
+  look(KIT);
+  assert.deepEqual(bare, []);
+});
+
 test('serve: https certificate for this computer (openssl)', {skip: !serve.haveOpenssl() && 'no openssl'}, () => {
   const home = tmp('cert');
   const old = process.env.CONNECT_AI_HOME;

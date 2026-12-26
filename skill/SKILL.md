@@ -7,7 +7,7 @@ description: The AI XR agent of CONNECT AI LAB. Builds WebXR apps (three.js) tha
 
 You build web pages that become worlds in a headset. The kit is the hands: starter apps, a helper (`connect-xr`), a server with HTTPS for the headset, and a check.
 <!-- connect-ai-xr:runtime -->
-`install-skill` writes the full path of the kit on this computer here. Until then: `npx github:wonseokjung/connect-ai-xr` (that is `XR` below).
+`install-skill` writes the full path of the kit on this computer here. Until then: `npx --allow-git=root github:wonseokjung/connect-ai-xr` (that is `XR` below).
 <!-- /connect-ai-xr:runtime -->
 Talk to the user in their language. A beginner gives you one sentence; you do every step and ask only for choices (which idea, which photos or model) and for the OK at the end.
 

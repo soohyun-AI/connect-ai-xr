@@ -2,7 +2,7 @@
 // connect-ai-xr: your AI XR agent. WebXR apps that open on Meta Quest, with a phone / desktop fallback.
 import fs from 'node:fs';
 import path from 'node:path';
-import {KIT, KIT_NAME, VERSION} from '../lib/name.mjs';
+import {KIT, RUN, VERSION} from '../lib/name.mjs';
 import {banner, gold, dimmed} from '../lib/banner.mjs';
 
 const argv = process.argv.slice(2);
@@ -24,13 +24,13 @@ function hello() {
 }
 
 const HELP = `
-  npx ${KIT_NAME} demo                       all starter apps on your Wi-Fi: type the https address into the Quest browser
-  npx ${KIT_NAME} new <template> <folder>    start your own app from a template (its own copy of three.js inside)
-  npx ${KIT_NAME} serve [folder]             open your app on your Wi-Fi: http for this computer, https for the headset
-  npx ${KIT_NAME} check [folder]             does it open? XR button, fallback, no internet files, sizes, console errors, screenshot
-  npx ${KIT_NAME} templates                  the starter apps
-  npx ${KIT_NAME} install-skill              add the agent skill (Claude Code, Codex, Antigravity, Cursor)
-  npx ${KIT_NAME} doctor                     Node, Chrome, openssl, your Wi-Fi address
+  ${RUN} demo                       all starter apps on your Wi-Fi: type the https address into the Quest browser
+  ${RUN} new <template> <folder>    start your own app from a template (its own copy of three.js inside)
+  ${RUN} serve [folder]             open your app on your Wi-Fi: http for this computer, https for the headset
+  ${RUN} check [folder]             does it open? XR button, fallback, no internet files, sizes, console errors, screenshot
+  ${RUN} templates                  the starter apps
+  ${RUN} install-skill              add the agent skill (Claude Code, Codex, Antigravity, Cursor)
+  ${RUN} doctor                     Node, Chrome, openssl, your Wi-Fi address
 
   templates  xr-room · orrery · product-showroom · ar-desk · gallery
   serve      --port 8080 (https on 8443)   --no-https   --local (this computer only)
@@ -91,12 +91,12 @@ async function main() {
       hello();
       const {newProject, TEMPLATES} = await import('../lib/templates.mjs');
       const id = pos[1], name = pos[2] || (id ? `my-${id}` : null);
-      if (!id) { log(`  Pick a template: ${TEMPLATES.map((t) => t.id).join(', ')}\n  npx ${KIT_NAME} new orrery my-orrery`); process.exitCode = 1; return; }
+      if (!id) { log(`  Pick a template: ${TEMPLATES.map((t) => t.id).join(', ')}\n  ${RUN} new orrery my-orrery`); process.exitCode = 1; return; }
       const r = newProject(id, name, {force: flag('force')});
       log(`  ${gold(r.template.title)} -> ${q(r.dir)}`);
       log(`  edit     ${q(path.join(r.dir, 'index.html'))}   (CONFIG block at the top)`);
       log('');
-      log(`  Next: npx ${KIT_NAME} serve ${q(path.relative(process.cwd(), r.dir) || '.')}   then  npx ${KIT_NAME} check ${q(path.relative(process.cwd(), r.dir) || '.')}`);
+      log(`  Next: ${RUN} serve ${q(path.relative(process.cwd(), r.dir) || '.')}   then  ${RUN} check ${q(path.relative(process.cwd(), r.dir) || '.')}`);
       return;
     }
     case 'check': {

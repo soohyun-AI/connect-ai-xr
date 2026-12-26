@@ -10,8 +10,10 @@
 **에이전트한테 한 문장만 말하세요. 메타 퀘스트에서 바로 열리는 XR 앱이 나와요. 컴퓨터랑 폰에서도 3D로 열려요.**
 
 ```bash
-npx github:wonseokjung/connect-ai-xr install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-xr install-skill
 ```
+
+GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요.
 
 Claude Code, Codex, Antigravity, Cursor 채팅창에 이 한 줄 붙여 넣고 설치해 달라고 하세요. 그다음에 이렇게 말해 보시면 돼요. "내 상품 쇼룸으로 쓸 건데, 퀘스트에서 열리는 XR 앱 하나 만들어 줘." Node.js 18 이상만 있으면 돼요. API 키도, 게임 엔진도 필요 없어요.
 
@@ -50,7 +52,7 @@ Claude Code, Codex, Antigravity, Cursor 채팅창에 이 한 줄 붙여 넣고 �
 
 1. 퀘스트랑 같은 와이파이에 있는 컴퓨터에서 이거 치세요.
    ```bash
-   npx github:wonseokjung/connect-ai-xr demo
+   npx --allow-git=root github:wonseokjung/connect-ai-xr demo
    ```
 2. 퀘스트 브라우저에 `https://192.168...` 로 시작하는 주소를 그대로 치세요. s까지 꼭이요. 처음 한 번은 경고가 뜨는데, 고급 누르고 이동 누르시면 돼요. 내 컴퓨터라서 괜찮아요.
 3. Enter VR이나 Enter AR 누르시면 끝이에요. 엄지랑 검지를 맞대면 클릭이에요.
@@ -71,11 +73,11 @@ Claude Code, Codex, Antigravity, Cursor 채팅창에 이 한 줄 붙여 넣고 �
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트 팀 (14) · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>
-<tr><td width="34%" valign="top"><b>AI 자율 회사 본사</b><br><a href="https://github.com/wonseokjung/connect-ai-autonomous-company"><code>connect-ai-autonomous-company</code></a></td><td valign="top">삶과 AI 에이전트, 오토메이션, ELDO 브라우저를 하나로 연결하는 로컬 AI 자율 회사 OS예요.</td></tr>
+<tr><td width="34%" valign="top"><b>AI 자율 회사 본사</b><br><code>connect-ai-autonomous-company</code></td><td valign="top">삶과 AI 에이전트, 오토메이션, ELDO 브라우저를 하나로 연결하는 로컬 AI 자율 회사 OS예요.</td></tr>
 <tr><td width="34%" valign="top"><b>개발 AI 에이전트</b><br><a href="https://github.com/wonseokjung/connect-ai-developer"><code>connect-ai-developer</code></a></td><td valign="top">한 문장 주면 가입, DB, 테스트 결제까지 붙은 서비스를 만들고 GitHub와 배포까지 연결해요.</td></tr>
 <tr><td width="34%" valign="top"><b>세무회계 AI 에이전트</b><br><a href="https://github.com/wonseokjung/connect-ai-accountant"><code>connect-ai-accountant</code></a></td><td valign="top">홈택스, 카드, 통장, 메일 영수증을 모아 월 비용표와 세무사님께 드릴 폴더를 만들어요.</td></tr>
 <tr><td width="34%" valign="top"><b>마케팅 AI 에이전트</b><br><a href="https://github.com/wonseokjung/connect-ai-marketer"><code>connect-ai-marketer</code></a></td><td valign="top">내 브라우저에서 24시간 댓글, 리스닝, 유튜브 업로드 마무리를 맡는 마케팅 AI 에이전트예요.</td></tr>
@@ -94,7 +96,7 @@ AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에�
 
 ---
 
-명령은 `npx github:wonseokjung/connect-ai-xr help` 에 다 있어요. 내 컴퓨터가 준비됐는지 궁금하시면 에이전트한테 doctor 해 달라고 해 보세요.
+명령은 `npx --allow-git=root github:wonseokjung/connect-ai-xr help` 에 다 있어요. 내 컴퓨터가 준비됐는지 궁금하시면 에이전트한테 doctor 해 달라고 해 보세요.
 
 라이선스는 MIT + Commons Clause예요. 코드는 다 공개돼 있는데(소스 공개), 판매는 안 되는 라이선스거든요. 내 사업, 내 채널에 마음껏 쓰고 고치고 나눠도 되고, 이걸로 만든 XR 앱도 다 여러분들 거예요. 안 되는 건 하나예요. 이 도구 자체를 돈 받고 팔거나, 값어치가 전부 또는 거의 이 도구에서 나오는 유료 서비스나 강의를 만들어서 파는 거요. 안에 들어 있는 three.js 는 MIT 라이선스 그대로예요. 자세한 건 [LICENSE](LICENSE) 랑 [NOTICE.md](NOTICE.md) 에 있어요.
 
